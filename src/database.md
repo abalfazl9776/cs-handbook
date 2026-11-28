@@ -102,3 +102,17 @@ Eric darling , sql server tuning
 
 The most common types of NoSQL databases are key-value stores, document stores, column-family stores, and graph databases.
 
+# Information Retrieval
+## Jargon
+Tokenization
+Normalization
+Stop Words Removal
+Stemming
+Lemmatization
+Inverted Index
+Forward Index
+Document Frequency (DF)
+Term Frequency (TF)
+TF-IDF (Term Frequency–Inverse Document Frequency)
+IDF (Inverse Document Frequency)
+
