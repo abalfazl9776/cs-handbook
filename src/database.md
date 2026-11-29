@@ -54,18 +54,25 @@ Grouping, cub,sets , roll up , windowing, framing, apply in sql server
 Executing one query to retrieve a collection, followed by N additional queries to retrieve related data for each record individually.
 Results in excessive database queries and network round trips.
 Use join instead.
+
 ### Cartesian Explosion
 Occurs when JOINing multiple one-to-many relationships, causing rows to multiply across related collections.
 Results in duplicated data in the result set, increased data transfer, and memory consumption.
 Use split/separate queires instead and join in-memory.
+
 ### One-to-Many JOIN Row Multiplication *(Made up name)*
 Occurs when JOINing a parent table with a child table containing multiple records per parent.
 Repeats the parent's columns for every matching child record, increasing data transfer and memory consumption.
 Use split/separate queires instead and join in-memory.
+
 ### Over-fetching
 Occurs when a query retrieves more data (columns or rows) than the application actually needs.
 Wastes database resources, network bandwidth, and application memory.
 Select (project) only required columns.
+
+### No-name - Queries with ordering
+if you are sorting somewhere and the column(s) you are sorting on are not unique, be aware that the exact result set may differ between multiple executions. so if you are getting top 10 from a larger result set, each time you run your query, you might get a different records where the column(s) you are sorting on their values have same value among those records. The remedy is sorting on combination of columns that guarantee uniqueness, or simply adding primary key to sorting columns.
+%TODO - add example%
 
 ## Join
 %TODO% what are different types of joins and what are the differences between them?
