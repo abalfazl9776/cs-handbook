@@ -114,9 +114,7 @@ Admission vs Eviction:
 - Admission policy: Decides whether a newly requested (not the last) item should enter the cache at all.
 - Eviction policy: Decides which existing item should be removed when space is needed.
 
-The idea is that combining recency and frequency can produce better results than relying on either alone.
-W-TinyLFU (Window TinyLFU)
-A good real-world example is Caffeine, a high-performance Java caching library, which uses W-TinyLFU.
+The idea is that combining recency and frequency can produce better results than relying on either alone. **W-TinyLFU** (Window TinyLFU). A good real-world example is Caffeine, a high-performance Java caching library, which uses W-TinyLFU.
 
 It combines three ideas:
 1. LRU window: New entries get a small space in which to prove their usefulness.
@@ -222,10 +220,77 @@ Monitor:
 - Cost of retrieving or reconstructing evicted data.
 
 ### How is LFU and LRU implemented?
-#### LRU
-Implementation:
-- Hash map: Provides O(1) average-time lookup of cache entries.
-- Doubly linked list: Maintains the usage order, allowing entries to be moved (to first position when accessed) or removed (when there is no room) in O(1) time.
+#### LRU (Least Recently Used)
+Data structures:
+- HashMap: Maps each key to its node, providing O(1) average lookup.
+- Doubly linked list: Maintains usage order. Head = most recently used; tail = least recently used.
+- Each node stores `key`, `value`, and pointers to `prev` and `next`.
 
-#### LFU
-%TODO not so important.%
+Pseudo-code implementation:
+```
+Get(key):
+    if key not in map:
+        return NOT_FOUND
+
+    node = map[key]
+    list.moveToHead(node)       // Mark as most recently used
+    return node.value
+
+Put(key, value):
+    if key in map:
+        node = map[key]
+        node.value = value
+        list.moveToHead(node)
+        return
+
+    if cache is full:
+        lru = list.removeTail() // Remove least recently used
+        map.remove(lru.key)
+
+    node = new Node(key, value)
+    list.addToHead(node)
+    map[key] = node
+```
+
+#### LFU (Least Frequently Used)
+Data structures:
+- HashMap: Maps each key to its node.
+- HashMap of frequency groups: Maps each frequency to a doubly linked list of nodes. Each list is ordered by recency (head = most recent).
+- minFrequency: Tracks the lowest frequency currently in the cache.
+- Each node stores `key`, `value`, and `frequency`.
+
+Pseudo-code implementation:
+```
+Get(key):
+    if key not in map:
+        return NOT_FOUND
+
+    node = map[key]
+    oldFrequency = node.frequency
+
+    frequencyLists[oldFrequency].remove(node)
+
+    if oldFrequency == minFrequency
+       and frequencyLists[oldFrequency].isEmpty():
+        minFrequency++
+
+    node.frequency++
+    frequencyLists[node.frequency].addToHead(node)
+
+    return node.value
+
+Put(key, value):
+    if key in map:
+        map[key].value = value
+        Get(key)                // Updating also increments frequency
+        return
+
+    if cache is full:
+        lfu = frequencyLists[minFrequency].removeTail()
+        map.remove(lfu.key)
+
+    node = new Node(key, value, frequency = 1)
+    frequencyLists[1].addToHead(node)
+    map[key] = node
+    minFrequency = 1
+```
