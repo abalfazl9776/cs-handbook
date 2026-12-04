@@ -71,39 +71,37 @@ Wastes database resources, network bandwidth, and application memory.
 Select (project) only required columns.
 
 ### No-name - Queries with ordering
-if you are sorting somewhere and the column(s) you are sorting on are not unique, be aware that the exact result set may differ between multiple executions. so if you are getting top 10 from a larger result set, each time you run your query, you might get a different records where the column(s) you are sorting on their values have same value among those records. The remedy is sorting on combination of columns that guarantee uniqueness, or simply adding primary key to sorting columns.
+If you are sorting somewhere and the column(s) you are sorting on are not unique, be aware that the exact result set may differ between multiple executions. So if you are getting top 10 from a larger result set, each time you run your query, you might get a different records where the column(s) you are sorting on their values have same value among those records. The remedy is sorting on combination of columns that guarantee uniqueness, or simply adding primary key to sorting columns.  
 %TODO - add example%
 
 ## Join
 %TODO% what are different types of joins and what are the differences between them?
 
 ## Queries
-Window functions
-aggregate functions
-sub queries (correlated sub queries, ...)
-cross apply
-outer apply
-join (inner, left, right, full, cartesian (with no condition))
-%TODO - complete this section%
-select top (1) WITH TIES ... order by date
-select id, max(col), sum(col) ... group by id WITH ROLLUP
-select * from A with (updlock, readpast)
+Window functions  
+aggregate functions  
+sub queries (correlated sub queries, ...)  
+cross apply  
+outer apply  
+join (inner, left, right, full, cartesian (with no condition))  
+%TODO - complete this section%  
+select top (1) WITH TIES ... order by date  
+select id, max(col), sum(col) ... group by id WITH ROLLUP  
+select * from A with (updlock, readpast)  
 
 ## Isolation levels
-- serializable does not necessarily serializes the transactions. it's usually inferred that this is achieved by blocking. it isn't.
-if you want real serializability you should `select with (updlock)` at the begining of transaction, or else by normal `select` statements that hold share lock till the of the transaction, deadlock might happen. imaging a simple read then write scenario. t1 an t2 select a data and both hold shared lock, t1 wants to update the data and t2 wants to update the exat same data. deadlock! but if t1 had used `select with (updlock)`, t2 wouldn't have been able to get the shared lock from the first moment. (same is true for repeatable read)
-- most important difference between isolation levels is about how they aquire shared locks and when they release it. 
-  - read uncommited: doesn't try to acquire shared lock
-  - read committed: tries to acquire lock, if successful, releases the lock and continues, if not, gets blocked until it can successfully acquires shared lock.
-  - repeatable read: gets the lock and holds till the end of the transaction
-  - serializalbe: get ranged-shared lock and holdes till the end of the transaction.
-- avoid using table variables in joins and etc. the optimizor estimates is has a fixed default rows count every time and might use less optimized plan. use temp tables instead.
+- Serializable does not necessarily serializes the transactions. It's usually inferred that this is achieved by blocking. It isn't. If you want real serializability (transactions getting executed one after another) you should `select with (updlock)` at the begining of transaction, or else by normal `select` statements that hold share lock till the of the transaction, deadlock might happen. Imaging a simple read then write scenario. T1 an T2 select a data and both hold shared lock, T1 wants to update the data and T2 wants to update the exat same data. Deadlock! But if T1 had used `select with (updlock)`, T2 wouldn't have been able to get the shared lock from the first moment. (Same is true for repeatable read)
+- Most important difference between isolation levels is about how they aquire shared locks and when they release it. 
+  - Read uncommited: doesn't try to acquire shared lock
+  - Read committed: tries to acquire lock, if successful, releases the lock (after reading) and continues, if not, gets blocked until it can successfully acquires shared lock.
+  - Repeatable read: gets the lock and holds till the end of the transaction
+  - Serializalbe: get ranged-shared lock and holdes till the end of the transaction.
+- Avoid using table variables in joins and etc. the optimizor estimates is has a fixed default rows count every time and might use less optimized plan. use temp tables instead.
 
 
 ## channels and voices to follow:
-Eric darling , sql server tuning
-
-[Build Your own database](https://cstack.github.io/db_tutorial/)
+Eric darling , sql server tuning  
+[Build Your own database](https://cstack.github.io/db_tutorial/)  
 
 # NoSQL
 
@@ -111,15 +109,15 @@ The most common types of NoSQL databases are key-value stores, document stores, 
 
 # Information Retrieval
 ## Jargon
-Tokenization
-Normalization
-Stop Words Removal
-Stemming
-Lemmatization
-Inverted Index
-Forward Index
-Document Frequency (DF)
-Term Frequency (TF)
-TF-IDF (Term Frequency–Inverse Document Frequency)
-IDF (Inverse Document Frequency)
+Tokenization  
+Normalization  
+Stop Words Removal  
+Stemming  
+Lemmatization  
+Inverted Index  
+Forward Index  
+Document Frequency (DF)  
+Term Frequency (TF)  
+TF-IDF (Term Frequency–Inverse Document Frequency)  
+IDF (Inverse Document Frequency)  
 
