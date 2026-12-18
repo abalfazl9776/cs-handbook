@@ -33,6 +33,7 @@ Partitioning
 change data capture (CDC)
 Connection Pools and Connection limits in database or instance %TODO%
 Failover (%TODO% what is it in context of replication and HA)
+Write-Ahead Logging (WAL): The transaction log must reach durable storage before the corresponding modified data pages are written. The real data paches can be flushed to the disk in later stages like checkpoints.
 
 ### BI - Business Inteligence
 Data BI

@@ -114,3 +114,4 @@ Birthday paradox (hash collision)
 Hedged request %TODO%
 clock drift (matters in horizantal scaling)
 Evaluation metrics (Precision, Recall, F1 Score)
+ISR - internal subscriber reference (used as idempotency key in AsaCo)
