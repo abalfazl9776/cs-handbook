@@ -23,6 +23,11 @@ var config = new ProducerConfig
 
 Pair this client policy with a topic replicated across failure domains, normally replication factor 3 and `min.insync.replicas=2`. `acks=all` waits for the leader and the required in-sync replicas; it is meaningful only when the topic’s ISR policy permits it.
 
+Kafka **does not guarantee durability** in the same way an RDBMS does. A producer should not assume that receiving an acknowledgment after publishing a message means that the message has been persisted to physical storage and is therefore durable throughout its retention period.  
+Kafka achieves reliability primarily through replication: messages are replicated across multiple brokers. However, even with `acks=all` and `min.insync.replicas` set to the number of replicas (replication factor), a message is not guaranteed to remain durable forever.  
+If all replicas shut down simultaneously, newly received messages may still be in memory or the OS page cache and may not yet have been flushed to persistent storage. Therefore, message loss is possible.  
+It is wise to consider having a republishing mechanism triggered by client requests. Read in [storage appendinx](./appendix-storage.md#why-acknowledgements-prefer-replication-to-synchronous-flush) more about this.
+
 Keep automatic retries enabled (required for idempotence) and define a bounded, business-appropriate delivery timeout. An application retry after an uncertain result must reuse the same outbox event identity; it cannot assume that “error returned” means Kafka never accepted the event.
 
 ### What idempotence does—and does not—do
@@ -46,7 +51,7 @@ Without idempotence, retries plus more than one in-flight request can reorder ba
 | `CompressionType` | `none` | `lz4` or `zstd` after CPU/latency test | Usually reduces network and disk cost; do not guess. |
 | `MessageTimeoutMs` / delivery timeout | client/version dependent | Explicit, business-appropriate upper bound | Defines when delivery is finally failed; log/alert it. |
 
-Do not call `Flush()` for every record: it destroys batching and throughput. Await the delivery result for important events, flush on controlled shutdown, and treat a delivery failure as a real failure in the outbox state machine.
+There is a `Flush()` command which forces sending client side buffered messages to Kafka. Do not call `Flush()` for every record: it destroys batching and throughput. Await the delivery result for important events, flush on controlled shutdown, and treat a delivery failure as a real failure in the outbox state machine.
 
 ## The outbox is the application-level reliability boundary
 

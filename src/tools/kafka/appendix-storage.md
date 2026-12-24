@@ -44,4 +44,4 @@ Partitions are split into segment files so Kafka can delete old data by removing
 
 ## A useful rule of thumb
 
-Design Kafka around **sequential logs, batching, page cache, and replication**. Then validate the bottleneck with metrics. A slow consumer, insufficient partitions, replication lag, saturation, GC, network, disk latency, and tiny-message overhead can look similar from the application layer; changing disks first is often not the right answer.
+Design Kafka around **sequential logs, batching, page cache, and replication**. Then validate the bottleneck with metrics; a slow consumer, insufficient partitions, replication lag, saturation, GC, network, disk latency, and tiny-message overhead can look similar from the application layer.
