@@ -96,7 +96,7 @@ REPR pattern (Request-Endpoint-Response)
 ADR: Decision, reason, alternative solution, trade-offs, fallback cost to 2nd solution
 Full text search (indexing, inverted index, tokenization, and stemming)
 Cascading failures, retry storms
-CRDTs (Conflict-free Replicated Data Types)
+CRDTs (Conflict-free Replicated Data Types) - useful in offline/local first applications, collabrative environments, etc
 Monotonically Increasing Identifier (like identity column and sequences in database)
 SDLC: Software Development Life Cycle
 RTE: Release Train Engineer (role)
